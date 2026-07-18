@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SolaCopyTrade - MLH Solana Micro Grant Proposal</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #1a1a2e;
+      background: #fff;
+      line-height: 1.6;
+      font-size: 13px;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 36px 44px;
+      background: #fff;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { padding: 28px 36px; margin: 0; box-shadow: none; }
+    }
+
+    @media screen {
+      .page { box-shadow: 0 0 20px rgba(0,0,0,0.08); margin: 20px auto; }
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 3px solid #9945FF;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+
+    .header-left h1 {
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #9945FF, #14F195);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+
+    .header-left .subtitle {
+      font-size: 13px;
+      color: #555;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .header-right {
+      text-align: right;
+      font-size: 11px;
+      color: #777;
+      line-height: 1.8;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #9945FF, #14F195);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #9945FF;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid #e8e0f5;
+    }
+
+    .section p, .section li {
+      color: #333;
+      font-size: 12.5px;
+      line-height: 1.7;
+    }
+
+    .section ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .section li {
+      margin-bottom: 4px;
+    }
+
+    .section li strong {
+      color: #1a1a2e;
+    }
+
+    /* Two Column Layout */
+    .two-col {
+      display: flex;
+      gap: 24px;
+    }
+
+    .two-col > div {
+      flex: 1;
+    }
+
+    /* Highlight Box */
+    .highlight-box {
+      background: linear-gradient(135deg, #f5f0ff, #e8fff5);
+      border-left: 4px solid #9945FF;
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 10px 0;
+    }
+
+    .highlight-box p {
+      font-size: 12px;
+      color: #444;
+    }
+
+    /* Tech Stack Grid */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tech-item {
+      background: #f8f6ff;
+      border: 1px solid #e8e0f5;
+      border-radius: 6px;
+      padding: 8px 12px;
+    }
+
+    .tech-item .label {
+      font-size: 10px;
+      text-transform: uppercase;
+      color: #9945FF;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .tech-item .value {
+      font-size: 12px;
+      color: #333;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* Timeline */
+    .timeline {
+      margin-top: 8px;
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+
+    .timeline-week {
+      min-width: 70px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #9945FF;
+      padding-top: 1px;
+    }
+
+    .timeline-desc {
+      font-size: 12px;
+      color: #333;
+      border-left: 2px solid #14F195;
+      padding-left: 10px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 2px solid #9945FF;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-left {
+      font-size: 11px;
+      color: #777;
+    }
+
+    .footer-right {
+      font-size: 10px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="header-left">
+        <h1>SolaCopyTrade</h1>
+        <div class="subtitle">Autonomous Copy Trading on Solana</div>
+      </div>
+      <div class="header-right">
+        <span class="badge">MLH Solana Micro Grant</span><br>
+        <strong>Applicant:</strong> Tosin<br>
+        <strong>Date:</strong> July 2026
+      </div>
+    </div>
+
+    <!-- PROJECT OVERVIEW -->
+    <div class="section">
+      <div class="section-title">Project Overview</div>
+      <p>
+        <strong>SolaCopyTrade</strong> is an autonomous copy-trading platform built on Solana that enables users to
+        mirror proven trading strategies in real time. Unlike traditional copy-trading platforms that simply replicate
+        another trader's actions, SolaCopyTrade implements a proprietary strategy layer that filters, adjusts position
+        sizing, and manages risk autonomously &mdash; giving users a hands-off, intelligent trading experience on-chain.
+      </p>
+      <div class="highlight-box">
+        <p>
+          <strong>Core Value Proposition:</strong> Democratize access to profitable trading strategies by automating
+          trade execution on Solana's high-speed, low-cost network &mdash; no manual intervention needed after setup.
+        </p>
+      </div>
+    </div>
+
+    <!-- PROBLEM & SOLUTION -->
+    <div class="two-col">
+      <div class="section">
+        <div class="section-title">Problem</div>
+        <ul>
+          <li>Most retail traders <strong>lack the time or expertise</strong> to actively trade crypto markets</li>
+          <li>Existing copy-trade platforms are <strong>centralized</strong>, opaque, and charge high fees</li>
+          <li>Raw copy trading offers <strong>no risk management</strong> &mdash; users blindly follow another wallet</li>
+          <li>Ethereum-based solutions are <strong>too slow and expensive</strong> for real-time trade mirroring</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-title">Solution</div>
+        <ul>
+          <li><strong>On-chain autonomy:</strong> Smart contract-driven trade execution with no intermediary</li>
+          <li><strong>Strategy layer:</strong> Proprietary filtering that evaluates trade signals before executing</li>
+          <li><strong>Risk controls:</strong> Auto position sizing, stop-loss, and max drawdown enforcement</li>
+          <li><strong>Solana-native:</strong> Sub-second finality and ~$0.001 per transaction</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="section">
+      <div class="section-title">How It Works</div>
+      <p>The system operates through three core modules working in tandem:</p>
+      <ul>
+        <li><strong>Signal Monitor:</strong> Continuously watches designated leader wallets on-chain for swap/trade activity using Solana WebSocket subscriptions and Jupiter aggregator logs</li>
+        <li><strong>Strategy Engine:</strong> Applies proprietary filters (momentum confirmation, volume threshold, token liquidity checks, time-of-day weighting) to decide whether to mirror, skip, or adjust a trade</li>
+        <li><strong>Execution Module:</strong> Routes approved trades through Jupiter/Raydium for optimal pricing, handles slippage protection, and records all activity on-chain for full transparency</li>
+      </ul>
+    </div>
+
+    <!-- TECH STACK & UNIQUE STRATEGY -->
+    <div class="two-col">
+      <div class="section">
+        <div class="section-title">Tech Stack</div>
+        <div class="tech-grid">
+          <div class="tech-item">
+            <div class="label">Blockchain</div>
+            <div class="value">Solana (Mainnet / Devnet)</div>
+          </div>
+          <div class="tech-item">
+            <div class="label">Smart Contracts</div>
+            <div class="value">Anchor Framework (Rust)</div>
+          </div>
+          <div class="tech-item">
+            <div class="label">DEX Integration</div>
+            <div class="value">Jupiter Aggregator, Raydium</div>
+          </div>
+          <div class="tech-item">
+            <div class="label">Backend</div>
+            <div class="value">Node.js / TypeScript</div>
+          </div>
+          <div class="tech-item">
+            <div class="label">Frontend</div>
+            <div class="value">React + Solana Wallet Adapter</div>
+          </div>
+          <div class="tech-item">
+            <div class="label">Data / Monitoring</div>
+            <div class="value">Helius RPC, Birdeye API</div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-title">Unique Trading Strategy</div>
+        <p>My strategy is built on years of active forex and crypto trading experience. Key differentiators:</p>
+        <ul>
+          <li><strong>Multi-timeframe confluence:</strong> Signals are validated across multiple timeframes before execution</li>
+          <li><strong>Liquidity-aware sizing:</strong> Position sizes adapt to real-time pool depth to minimize slippage</li>
+          <li><strong>Smart filtering:</strong> Only mirrors trades that pass momentum, volume, and volatility thresholds</li>
+          <li><strong>Adaptive risk:</strong> Dynamic stop-loss and take-profit levels based on ATR-derived calculations</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DEVELOPMENT TIMELINE -->
+    <div class="section">
+      <div class="section-title">Development Roadmap</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-week">Week 1-2</div>
+          <div class="timeline-desc">Core Solana program development (Anchor) &mdash; wallet monitoring, trade instruction parsing</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Week 3-4</div>
+          <div class="timeline-desc">Strategy engine implementation &mdash; signal filtering, position sizing, risk management logic</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Week 5-6</div>
+          <div class="timeline-desc">DEX integration (Jupiter/Raydium) &mdash; swap execution, slippage handling, on-chain logging</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Week 7-8</div>
+          <div class="timeline-desc">Frontend dashboard &mdash; wallet connect, leader selection, performance tracking, trade history</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Week 9-10</div>
+          <div class="timeline-desc">Devnet testing, security audit, community beta launch, documentation &amp; open-source release</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USE OF FUNDS & WHY SOLANA -->
+    <div class="two-col">
+      <div class="section">
+        <div class="section-title">Use of Grant Funds</div>
+        <ul>
+          <li><strong>RPC Infrastructure:</strong> Dedicated Helius/QuickNode RPC for reliable WebSocket connections and real-time monitoring</li>
+          <li><strong>Devnet/Mainnet Testing:</strong> SOL for transaction fees during extensive testing phases</li>
+          <li><strong>API Services:</strong> Birdeye, Jupiter price APIs for market data and routing</li>
+          <li><strong>Hosting &amp; Deployment:</strong> Backend server for the off-chain strategy engine and monitoring service</li>
+          <li><strong>Security Audit:</strong> Basic smart contract review before mainnet launch</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-title">Why Solana?</div>
+        <ul>
+          <li><strong>Speed:</strong> 400ms block times enable near-instant trade mirroring, essential for copy trading</li>
+          <li><strong>Cost:</strong> Fractions of a cent per tx &mdash; makes high-frequency copy trading economically viable</li>
+          <li><strong>Ecosystem:</strong> Jupiter, Raydium, and Orca provide deep liquidity for token swaps</li>
+          <li><strong>Developer tooling:</strong> Anchor framework, Solana Wallet Adapter, and Helius APIs accelerate development</li>
+          <li><strong>Community:</strong> Solana's DeFi community is highly active and hungry for innovative trading tools</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ABOUT ME -->
+    <div class="section">
+      <div class="section-title">About the Builder</div>
+      <p>
+        I'm Tosin, an early-career developer and active trader with hands-on experience in <strong>JavaScript/TypeScript, React, React Native</strong>,
+        and a deep interest in DeFi and Web3. I have years of experience trading forex and crypto, which gives me a unique edge in building
+        trading tools that actually work. I'm applying for this grant because I want to bring my trading expertise on-chain and learn
+        Solana development by building something real and impactful. This project combines my two passions &mdash; coding and trading &mdash;
+        into a product that can genuinely help others.
+      </p>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div class="footer-left">
+        <strong>SolaCopyTrade</strong> &mdash; Autonomous Copy Trading on Solana<br>
+        MLH x Solana Micro Grant Application &bull; July 2026
+      </div>
+      <div class="footer-right">
+        Built with purpose. Shipped with conviction.
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
